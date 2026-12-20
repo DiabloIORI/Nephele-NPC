@@ -971,8 +971,8 @@ IF
     CombatCounter(0)
     !Detect([ENEMY])
     Global("RenalJob","GLOBAL",1)
-    !Range("renal",30)
-    !Detect("renal")
+    !Range("Renal Bloodscalp",30)
+    !Detect("Renal Bloodscalp")
     Global("LK#NepheleRenal","GLOBAL",0)
 THEN
   RESPONSE #100
