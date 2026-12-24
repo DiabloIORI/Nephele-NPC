@@ -1440,7 +1440,8 @@ I_C_T C6ELHAN2 34 LK#N_elhan3
   == LK#NEPJ IF ~InParty("Nephele") See("Nephele") !StateCheck("Nephele",CD_STATE_NOTVALID)~ THEN @518
 END
 
-CHAIN IF ~See("Nephele")
+// Give this priority, or Celvan's fallback (True()) always wins
+CHAIN IF WEIGHT #-1 ~See("Nephele")
 InParty("Nephele")
 !StateCheck("Nephele",CD_STATE_NOTVALID)
 RandomNum(2,1)
@@ -1719,7 +1720,8 @@ I_C_T YOSHJ 113 LK#N_yoshj
   == LK#NEPJ IF ~InParty("Nephele") See("Nephele") !StateCheck("Nephele",CD_STATE_NOTVALID)~ THEN @593
 END
 
-CHAIN IF ~InParty("Nephele")
+// Same priority as Jan's greeting: after Quayle's quest lines, before his ordinary ones
+CHAIN IF WEIGHT #5 ~InParty("Nephele")
 See("Nephele")
 !StateCheck("Nephele",CD_STATE_NOTVALID)
 Global("QuayleNephele","LOCALS",0)~ THEN QUAYLE LK#N_quayle
